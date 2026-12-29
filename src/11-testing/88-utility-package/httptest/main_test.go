@@ -24,8 +24,8 @@ func TestHandler(t *testing.T) {
 		t.Errorf("body: expected hello foo, got %s", got)
 	}
 
-	if http.StatusOK != w.Result().StatusCode {
-		t.FailNow()
+	if got := w.Result().StatusCode; got != http.StatusCreated {
+		t.Errorf("status: expected %d, got %d", http.StatusCreated, got)
 	}
 }
 
