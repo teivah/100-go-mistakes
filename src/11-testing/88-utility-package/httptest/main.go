@@ -11,8 +11,8 @@ import (
 func Handler(w http.ResponseWriter, r *http.Request) {
 	w.Header().Add("X-API-VERSION", "1.0")
 	b, _ := io.ReadAll(r.Body)
-	_, _ = w.Write(append([]byte("hello "), b...))
 	w.WriteHeader(http.StatusCreated)
+	_, _ = w.Write(append([]byte("hello "), b...))
 }
 
 func (c DurationClient) GetDuration(url string, lat1, lng1, lat2, lng2 float64) (time.Duration, error) {
