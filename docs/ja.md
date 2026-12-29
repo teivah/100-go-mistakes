@@ -1534,12 +1534,15 @@ func (w watcher) close() {
 
 Go 開発者がチャネルを操作するときにありがちな間違いの 1 つは、select が複数のチャネルでどのように動作するかについて誤った理解をすることです。 
 
-たとえば、次の場合を考えてみましょう（ `disconnectCh` はバッファなしチャネルです）。
+ここでは、`messageCh` は 10 件のメッセージをすべて格納できます。そのため、未読のメッセージが残っている間に、送信側はバッファのない `disconnectCh` への送信に進むことができます。
 
 ```go
+messageCh := make(chan int, 10)
+disconnectCh := make(chan struct{})
+
 go func() {
-  for i := 0; i < 10; i++ {
-      messageCh <- i
+    for i := 0; i < 10; i++ {
+        messageCh <- i
     }
     disconnectCh <- struct{}{}
 }()

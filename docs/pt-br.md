@@ -1528,12 +1528,15 @@ In summary, let’s be mindful that a goroutine is a resource like any other tha
 
 One common mistake made by Go developers while working with channels is to make wrong assumptions about how select behaves with multiple channels.
 
-For example, let's consider the following case (`disconnectCh` is a unbuffered channel):
+Here, `messageCh` can hold all ten messages. The sender can therefore reach the unbuffered send on `disconnectCh` while messages are still waiting to be read:
 
 ```go
+messageCh := make(chan int, 10)
+disconnectCh := make(chan struct{})
+
 go func() {
-  for i := 0; i < 10; i++ {
-      messageCh <- i
+    for i := 0; i < 10; i++ {
+        messageCh <- i
     }
     disconnectCh <- struct{}{}
 }()
